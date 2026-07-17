@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konex Agro — Plataforma Inteligente de Gestão Agropecuária</title>
+  <meta name="description" content="Konex Agro: plataforma de inteligência para pecuária e agricultura digital. Monitore rebanho, lavouras, clima, NDVI e produtividade em tempo real." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+</head>
+<body>
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="brand" id="brandHome">
+      <span class="brand-mark">KO<span class="brand-x">N</span>EX</span>
+      <span class="brand-sub">AGRO</span>
+    </div>
+
+    <nav class="top-switch" id="moduleSwitch">
+      <button class="switch-btn active" data-module="pecuaria">Pecuária</button>
+      <button class="switch-btn" data-module="agricultura">Agricultura Digital</button>
+    </nav>
+
+    <div class="top-controls">
+      <div class="control-pill">
+        <span class="ctrl-label">Fazenda</span>
+        <select id="farmSelect">
+          <option>Fazenda Boa Vista</option>
+          <option>Fazenda Santa Maria</option>
+          <option>Fazenda Três Rios</option>
+          <option>Consolidado (todas)</option>
+        </select>
+      </div>
+      <div class="control-pill">
+        <span class="ctrl-label">Período</span>
+        <select id="periodSelect">
+          <option>Últimos 7 dias</option>
+          <option selected>Últimos 30 dias</option>
+          <option>Safra 2024/2025</option>
+          <option>12 meses</option>
+        </select>
+      </div>
+      <button class="icon-btn" title="Atualizar" id="refreshBtn">⟳</button>
+      <div class="bell" title="Alertas">🔔<span class="bell-badge">5</span></div>
+      <div class="user">
+        <div class="avatar">JF</div>
+        <div class="user-meta">
+          <span class="user-name">João Ferreira</span>
+          <span class="user-role">Administrador</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main" id="main">
+      <div class="view-head">
+        <div>
+          <h1 id="viewTitle">Visão Geral</h1>
+          <p class="view-sub" id="viewSub">Painel consolidado da operação em tempo real</p>
+        </div>
+        <div class="live-tag"><span class="dot"></span> Ao vivo · atualizado agora</div>
+      </div>
+      <div id="viewRoot"></div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>© 2026 <strong>Konex Agro</strong> — Conectando o Campo · Centro de Operações Agrícolas 24×7</span>
+    <span class="foot-status"><span class="dot"></span> Todos os sistemas operando normalmente · v2.5.0</span>
+  </footer>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
